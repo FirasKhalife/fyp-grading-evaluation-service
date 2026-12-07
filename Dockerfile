@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Shared by every Spring service repo (scripts/check-shared-code.sh in fyp-grading-docker-compose keeps the copies
-# identical). Base images are pinned by digest; Dependabot proposes updates.
+# identical). Base images are pinned by digest and updated by hand.
 
 # 1. Build the jar and extract it into layers, in the layout `java -jar` (and so the AOT cache) can use.
 FROM maven:3.9.16-eclipse-temurin-25-alpine@sha256:781f1da87cd3d142e66e47cc149c4582a652fb7f574648206d1e956170c0dc90 AS build

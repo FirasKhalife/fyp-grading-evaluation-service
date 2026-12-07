@@ -90,8 +90,8 @@ It needs MongoDB, RabbitMQ and Keycloak, plus admin-service and rubric-service t
   - the Docker image: built, then scanned with Trivy (the report goes to GitHub code scanning; a HIGH or CRITICAL
     finding with a fix fails the build). From `master` it is pushed to `ghcr.io/firaskhalife/fyp-grading-evaluation-service`
     (tags `latest` and the short commit SHA) with an SBOM and build provenance, and signed with cosign
-- **Dependabot** proposes weekly updates for Maven, the Dockerfile's base images and the GitHub Actions, all pinned
-  (base images by digest, actions by commit SHA).
+- **Pinned**: Maven versions, the Dockerfile's base images (by digest) and the GitHub Actions (by commit SHA). They
+  are updated by hand.
 
 The `Dockerfile` (the same in every service repo) builds a small Java 25 runtime with `jlink` on Alpine, runs as
 an unprivileged user, and ships an AOT cache made by a training run at build time, so the service starts in
